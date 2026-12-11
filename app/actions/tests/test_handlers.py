@@ -356,3 +356,8 @@ async def test_action_pull_observations_multiple_locations(mocker, mock_publish_
     assert result["details"][0]["location"] == "Location 1"
     assert result["details"][1]["location"] == "Location 2"
 
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Weather conditions for locations you choose."
