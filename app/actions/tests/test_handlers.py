@@ -1,3 +1,4 @@
+import os
 import pytest
 import httpx
 import respx
@@ -356,3 +357,10 @@ async def test_action_pull_observations_multiple_locations(mocker, mock_publish_
     assert result["details"][0]["location"] == "Location 1"
     assert result["details"][1]["location"] == "Location 2"
 
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    if os.environ.get("INTEGRATION_TYPE_DESCRIPTION") is not None:
+        pytest.skip("INTEGRATION_TYPE_DESCRIPTION is set in this environment")
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Weather conditions for locations you choose."
